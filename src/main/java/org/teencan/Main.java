@@ -4,16 +4,19 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferStrategy;
 
 
 public class Main {
-    public static final Font FONT = new Font("Arial", Font.PLAIN, 40);
+    public static final Font FONT = new Font("Arial", Font.PLAIN, 24);
     private final static InputState gameInputState = new InputState();
     private final static GameStatus gameStatus = GameStatus.RUNNING;
     private static int fps = 0;
     private static Canvas canvas = new Canvas();
     private static int frames = 0;
+    private final static int frameWidth = 1000;
+    private final static int frameHeigh = 700;
 
 
     public static void main(String[] args) {
@@ -24,7 +27,7 @@ public class Main {
 
     private static void initWindow() {
         JFrame jFrame = new JFrame();
-        jFrame.setMinimumSize(new Dimension(1000, 700));
+        jFrame.setMinimumSize(new Dimension(frameWidth, frameHeigh));
         jFrame.add(canvas);
         jFrame.setVisible(true);
         jFrame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -132,16 +135,17 @@ public class Main {
         BufferStrategy bufferStrategy = canvas.getBufferStrategy();
 
         //TODO: check if we can reuse the same Graphics object every frame
-        Graphics drawGraphics = bufferStrategy.getDrawGraphics();
+        Graphics2D drawGraphics2D = (Graphics2D) bufferStrategy.getDrawGraphics();
 
-        drawGraphics.setColor(Color.WHITE);
-        drawGraphics.fillRect(canvas.getX(), canvas.getY(), canvas.getWidth(), canvas.getHeight());
+        drawGraphics2D.setColor(Color.WHITE);
+        drawGraphics2D.fillRect(canvas.getX(), canvas.getY(), canvas.getWidth(), canvas.getHeight());
 
-        drawGraphics.setColor(Color.red);
-        drawGraphics.fillRect(1000, 1000, 100, 100);
+        showFps(drawGraphics2D);
 
-        drawGraphics.setFont(FONT);
-        drawGraphics.drawString(String.valueOf(fps), 30, 30);
+        PlayerFactory playerFactory = new PlayerFactory();
+        Player player = playerFactory.makePlayer(Rectangle2D.class, 500, 700, Color.black);
+        player.drawPlayer(drawGraphics2D);
+
 
         try {
             Thread.sleep(15);
@@ -151,7 +155,22 @@ public class Main {
 
         bufferStrategy.show();
 
-        drawGraphics.dispose();
+        drawGraphics2D.dispose();
+    }
+
+
+    private static void drawPlayer(Graphics2D drawGraphics, Player player) {
+        player.drawPlayer(drawGraphics);
+    }
+
+
+    private static void showFps(Graphics2D drawGraphics) {
+
+
+        drawGraphics.setColor(Color.red);
+
+        drawGraphics.setFont(FONT);
+        drawGraphics.drawString(String.valueOf(fps), canvas.getWidth() - 50, 25);
     }
 
 
