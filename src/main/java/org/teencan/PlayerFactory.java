@@ -2,22 +2,23 @@ package org.teencan;
 
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.RectangularShape;
 
 public class PlayerFactory {
 
-    private final double playerWidth = 60;
-    private final double playerHeigh = 70;
+    private static final double BOUND_OFFSET = 70;
 
-    public Player makePlayer(Class<? extends Shape> shapeClass, double posX, double posY, Color color) {
+    public Player makePlayer(PlayerType type, double posX, double posY) {
 
-        if(shapeClass == Rectangle2D.class) {
-            RectangleComponent rectangleComponent = new RectangleComponent(playerWidth, playerHeigh, color);
-            return new Player(rectangleComponent, posX, posY);
+        Player player = null;
+
+        if(type == PlayerType.WITCH) {
+            player = new Witch(posX, posY, BOUND_OFFSET);
         }
         else {
-            RectangleComponent rectangleComponent = new RectangleComponent(playerWidth, playerHeigh, color);
-            return new Player(rectangleComponent, posX, posY);
+
         }
+        return player;
     }
 
 }

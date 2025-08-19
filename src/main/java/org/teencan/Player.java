@@ -1,29 +1,27 @@
 package org.teencan;
 
-import javax.swing.*;
 import java.awt.*;
-import java.awt.geom.Dimension2D;
 import java.awt.geom.Rectangle2D;
 
-public class Player extends JComponent {
+public abstract class Player {
 
-    private final PlayerComponent<? extends Shape> body;
-    private final PlayerComponent<? extends Shape> head;
+    private Rectangle2D bounds;
 
-    private double posX;
-    private double posY;
-
-
-    public<T extends Shape> Player(PlayerComponent<T> playerComponent, double posX, double posY) {
-        body = playerComponent;
-        head = playerComponent;
-
+    public Player(double posX, double posY, double width, double heigh, double boundOffset) {
+        this.bounds = new Rectangle2D.Double(posX, posY, width * boundOffset, heigh * boundOffset);
     }
 
-    public void drawPlayer(Graphics2D graphics2D) {
-        graphics2D.setColor(body.getColor());
-        graphics2D.fill(body.getComponent());
-        graphics2D.fill(head.getComponent());
+    public abstract void drawPlayer(Graphics2D graphics2D);
+
+    public abstract void drawPlayerWithBoundingBox(Graphics2D graphics2D);
+
+    public abstract void drawBoundingBox(Graphics2D graphics2D);
+
+    public Rectangle2D getBounds() {
+        return bounds;
     }
 
+    public void setBounds(Rectangle2D bounds) {
+        this.bounds = bounds;
+    }
 }

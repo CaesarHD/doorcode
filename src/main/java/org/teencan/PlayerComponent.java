@@ -3,26 +3,10 @@ package org.teencan;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.RectangularShape;
 
-public abstract class PlayerComponent<T extends Shape> {
-    private Color color;
-    private T component;
+public interface PlayerComponent {
 
-    public abstract void drawComponent();
+    void draw(Graphics2D graphics2D);
 
-    public T getComponent() {
-        return component;
-    }
-
-    public void setComponent(T component) {
-        this.component = component;
-    }
-
-    public Color getColor() {
-        return color;
-    }
-
-    public void setColor(Color color) {
-        this.color = color;
-    }
 }

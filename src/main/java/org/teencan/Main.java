@@ -143,8 +143,8 @@ public class Main {
         showFps(drawGraphics2D);
 
         PlayerFactory playerFactory = new PlayerFactory();
-        Player player = playerFactory.makePlayer(Rectangle2D.class, 500, 700, Color.black);
-        player.drawPlayer(drawGraphics2D);
+        Player player = playerFactory.makePlayer(PlayerType.WITCH, 400, 400);
+        player.drawPlayerWithBoundingBox(drawGraphics2D);
 
 
         try {
