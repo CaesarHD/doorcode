@@ -11,7 +11,6 @@ public class Main {
     public static final Font FONT = new Font("Arial", Font.PLAIN, 40);
     private final static InputState gameInputState = new InputState();
     private final static GameStatus gameStatus = GameStatus.RUNNING;
-    private static int frameCount = 0;
     private static int fps = 0;
     private static Canvas canvas = new Canvas();
     private static int frames = 0;
@@ -62,49 +61,65 @@ public class Main {
         Thread loop = new Thread(Main::gameLoop);
         loop.start();
     }
-
+//
+//
 //    public static void gameLoop() {
-//        long elapsed = 0;
+//        long lastTime = System.nanoTime();
+//        double ns = 1_000_000_000 / 60D;
+//        double deltaTime = 0;
+//        double lastFPSCheck = 0;
 //
-//        while (true) {
-//            long startTime = System.currentTimeMillis();
+//        while (gameStatus == GameStatus.RUNNING) {
+//            long currentTime = System.nanoTime();
+//            deltaTime += currentTime - lastTime / ns;
+//            lastTime = currentTime;
 //
-//            if (elapsed >= 1000 / 60) {
+//            if (deltaTime >= 1) {
 //                updateGame();
 //                renderGame();
 //
-//                fps =
-//                elapsed = 0;
-//            }
+//                frames++;
+//                deltaTime--;
 //
-//            elapsed += System.currentTimeMillis() - startTime;
+//                long newFPSCheck = System.currentTimeMillis();
+//                if (newFPSCheck - lastFPSCheck >= 800) {
+//                    fps = (int) (frames * 1000.0 / (newFPSCheck - lastFPSCheck));
+//                    frames = 0;
+//                    lastFPSCheck = newFPSCheck;
+//                }
+//            }
 //        }
 //    }
 
     public static void gameLoop() {
-        long lastime = System.nanoTime();
-        double ns = 1_000_000_000 / 60D;
-        double delta = 0;
-        double lastFPSCheck = 0;
+        long lastTime = System.nanoTime();
+        double nsPerUpdate = 1_000_000_000 / 60D;
+        double deltaTime = 0;
+        double deltaFPSTime = 0;
+        long lastFPSTime = System.nanoTime();
+        int fpsCounter = 0;
 
         while (gameStatus == GameStatus.RUNNING) {
-            long now = System.nanoTime();
-            delta += now - lastime / ns;
-            lastime = now;
+            long currentTime = System.nanoTime();
+            deltaTime += (currentTime - lastTime) / nsPerUpdate;
+            deltaFPSTime += (double) (currentTime - lastFPSTime) / 1_000_000_000;
+            lastTime = currentTime;
 
-            if (delta >= 1) {
+            lastFPSTime = currentTime;
+
+            if(deltaFPSTime >= 0.2) {
+                fps = (int) (fpsCounter / deltaFPSTime);
+                fpsCounter = 0;
+                deltaFPSTime -= 0.2;
+            }
+
+
+            if (deltaTime >= 1) {
                 updateGame();
                 renderGame();
 
-                frames++;
-                delta--;
-
-                long now2 = System.currentTimeMillis();
-                if (now2 - lastFPSCheck >= 800) {
-                    fps = (int) (frames * 1000.0 / (now2 - lastFPSCheck));
-                    frames = 0;
-                    lastFPSCheck = now2;
-                }
+                fpsCounter++;
+                deltaTime--;
             }
         }
     }
@@ -129,7 +144,7 @@ public class Main {
         drawGraphics.drawString(String.valueOf(fps), 30, 30);
 
         try {
-            Thread.sleep(10);
+            Thread.sleep(15);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -138,4 +153,6 @@ public class Main {
 
         drawGraphics.dispose();
     }
+
+
 }
