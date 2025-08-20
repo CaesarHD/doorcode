@@ -8,38 +8,43 @@ public class Witch extends Player {
     private static final double WIDTH_RATIO = 1;
     private static final double HEIGH_RATIO = 1;
 
-    private PlayerComponent body;
     private static final double BODY_WIDTH_RATIO = 0.7;
     private static final double BODY_HEIGH_RATIO = 1;
 
-    private PlayerComponent head;
     private static final double HEAD_WIDTH_RATIO = 0.3;
     private static final double HEAD_HEIGH_RATIO = 0.4;
 
     public Witch(double posX, double posY, double boundOffset) {
         super(posX, posY, WIDTH_RATIO, HEIGH_RATIO, boundOffset);
+    }
 
-        body = g -> g.fill(new Rectangle2D.Double(
-                this.getBounds().getX(),
+    public void drawBody(Graphics2D graphics2D) {
+        graphics2D.setColor(Color.BLUE);
+        Rectangle2D.Double body = new Rectangle2D.Double(this.getBounds().getX(),
                 this.getBounds().getY(),
                 this.getBounds().getWidth() * BODY_WIDTH_RATIO,
-                this.getBounds().getHeight() * BODY_HEIGH_RATIO
-                ));
+                this.getBounds().getHeight() * BODY_HEIGH_RATIO);
+        graphics2D.fill(body);
+    }
 
-        head = g -> g.fill(new Rectangle2D.Double(
+
+    public void drawHead(Graphics2D graphics2D) {
+        graphics2D.setColor(Color.BLACK);
+        Rectangle2D.Double body = new Rectangle2D.Double(
                 this.getBounds().getX() + BODY_WIDTH_RATIO * this.getBounds().getWidth(),
                 this.getBounds().getY() + 0.1 * this.getBounds().getHeight(),
                 this.getBounds().getWidth() * HEAD_WIDTH_RATIO,
-                this.getBounds().getHeight() * HEAD_HEIGH_RATIO
-        ));
+                this.getBounds().getHeight() * HEAD_HEIGH_RATIO);
+        graphics2D.fill(body);
     }
+
 
     @Override
     public void drawPlayer(Graphics2D graphics2D) {
         graphics2D.setColor(Color.BLUE);
-        body.draw(graphics2D);
+        drawBody(graphics2D);
         graphics2D.setColor(Color.BLACK);
-        head.draw(graphics2D);
+        drawHead(graphics2D);
     }
 
     @Override

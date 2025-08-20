@@ -8,11 +8,11 @@ public class PlayerFactory {
 
     private static final double BOUND_OFFSET = 70;
 
-    public Player makePlayer(PlayerType type, double posX, double posY) {
+    public <T> Player makePlayer(Class<T> type, double posX, double posY) {
 
         Player player = null;
 
-        if(type == PlayerType.WITCH) {
+        if(type == Witch.class) {
             player = new Witch(posX, posY, BOUND_OFFSET);
         }
         else {

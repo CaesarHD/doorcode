@@ -143,7 +143,7 @@ public class Main {
         showFps(drawGraphics2D);
 
         PlayerFactory playerFactory = new PlayerFactory();
-        Player player = playerFactory.makePlayer(PlayerType.WITCH, 400, 400);
+        Player player = playerFactory.makePlayer(Witch.class, 400, 400);
         player.drawPlayerWithBoundingBox(drawGraphics2D);
 
 
