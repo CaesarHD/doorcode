@@ -143,8 +143,12 @@ public class Main {
         showFps(drawGraphics2D);
 
         PlayerFactory playerFactory = new PlayerFactory();
-        Player player = playerFactory.makePlayer(Witch.class, 400, 400);
-        player.drawPlayerWithBoundingBox(drawGraphics2D);
+        Player witch = playerFactory.makePlayer(Witch.class, 400, 400);
+        witch.drawPlayerWithBoundingBox(drawGraphics2D);
+
+        Player warrior = playerFactory.makePlayer(Warrior.class, 410, 400);
+        warrior.drawPlayerWithBoundingBox(drawGraphics2D);
+
 
 
         try {
@@ -156,11 +160,6 @@ public class Main {
         bufferStrategy.show();
 
         drawGraphics2D.dispose();
-    }
-
-
-    private static void drawPlayer(Graphics2D drawGraphics, Player player) {
-        player.drawPlayer(drawGraphics);
     }
 
 

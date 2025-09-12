@@ -15,8 +15,8 @@ public class PlayerFactory {
         if(type == Witch.class) {
             player = new Witch(posX, posY, BOUND_OFFSET);
         }
-        else {
-
+        else if(type == Warrior.class){
+            player = new Warrior(posX, posY, BOUND_OFFSET);
         }
         return player;
     }

@@ -14,12 +14,15 @@ public class Witch extends Player {
     private static final double HEAD_WIDTH_RATIO = 0.3;
     private static final double HEAD_HEIGH_RATIO = 0.4;
 
+    private static final Color COLOR = Color.BLUE;
+
+
     public Witch(double posX, double posY, double boundOffset) {
         super(posX, posY, WIDTH_RATIO, HEIGH_RATIO, boundOffset);
     }
 
     public void drawBody(Graphics2D graphics2D) {
-        graphics2D.setColor(Color.BLUE);
+        graphics2D.setColor(COLOR);
         Rectangle2D.Double body = new Rectangle2D.Double(this.getBounds().getX(),
                 this.getBounds().getY(),
                 this.getBounds().getWidth() * BODY_WIDTH_RATIO,
@@ -40,16 +43,19 @@ public class Witch extends Player {
 
 
     @Override
-    public void drawPlayer(Graphics2D graphics2D) {
-        graphics2D.setColor(Color.BLUE);
+    public void draw(Graphics2D graphics2D) {
         drawBody(graphics2D);
-        graphics2D.setColor(Color.BLACK);
         drawHead(graphics2D);
     }
 
     @Override
+    public boolean intersectsWith(Entity entity) {
+        return this.getBounds().intersects(entity.getBounds());
+    }
+
+    @Override
     public void drawPlayerWithBoundingBox(Graphics2D graphics2D) {
-        drawPlayer(graphics2D);
+        draw(graphics2D);
         drawBoundingBox(graphics2D);
     }
 
@@ -58,4 +64,6 @@ public class Witch extends Player {
         graphics2D.setColor(Color.RED);
         graphics2D.draw(this.getBounds());
     }
+
+
 }
